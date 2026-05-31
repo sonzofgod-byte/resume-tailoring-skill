@@ -29,22 +29,36 @@ This Claude Code skill generates high-quality, tailored resumes optimized for sp
 - **Multi-Format Output:** Generates professional MD, DOCX, PDF, and interview prep reports
 - **Self-Improving:** Library grows with each successful resume
 
+> **New here? Start with [GETTING_STARTED.md](GETTING_STARTED.md)** — it walks
+> you through installing the skill, building your resume library, and tailoring
+> your first resume in a few minutes.
+
 ## Installation
 
 ### Option 1: Install from GitHub (Recommended)
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/varunr89/resume-tailoring-skill.git ~/.claude/skills/resume-tailoring
+   git clone https://github.com/sonzofgod-byte/resume-tailoring-skill.git ~/resume-tailoring-skill
    ```
 
-2. **Verify installation:**
+2. **Link the skill so Claude Code finds it:**
+   ```bash
+   ln -s ~/resume-tailoring-skill/skills/resume-tailoring ~/.claude/skills/resume-tailoring
+   ```
+
+3. **Verify installation:**
    ```bash
    ls ~/.claude/skills/resume-tailoring
    ```
-   You should see: `SKILL.md`, `research-prompts.md`, `matching-strategies.md`, `branching-questions.md`, `README.md`
+   You should see `SKILL.md` and the reference files. In Claude Code, run
+   `/skills` and confirm `resume-tailoring` appears.
 
-3. **Restart Claude Code** (if already running)
+4. **Restart Claude Code** (if already running)
+
+You can also just open this repository in Claude Code and work inside it — the
+skill is picked up automatically from `skills/resume-tailoring/`, and your
+resume library, job descriptions, and output folders are all right here.
 
 ### Option 2: Manual Installation
 
@@ -75,18 +89,21 @@ This Claude Code skill generates high-quality, tailored resumes optimized for sp
 
 **Resume Library Setup:**
 
-Create a `resumes/` directory in your project:
+This repo already includes a `resumes/` directory for your library. Copy the
+starter template and fill it in with your real experience:
 ```bash
-mkdir -p ~/resumes
+cp resumes/_TEMPLATE.md resumes/your-name-master.md
 ```
 
-Add your existing resumes in markdown format:
+Add any other existing resumes as markdown files in the same folder:
 ```
-~/resumes/
-├── Resume_Company1_Role1.md
-├── Resume_Company2_Role2.md
-└── Resume_General_2024.md
+resumes/
+├── _TEMPLATE.md            # starter template (copy it)
+├── your-name-master.md     # your filled-in master resume
+└── your-name-2024.md       # any other versions you have
 ```
+
+(Or just tell Claude *"set up my master resume"* and paste your current resume.)
 
 ## Quick Start
 
@@ -134,8 +151,15 @@ Add your existing resumes in markdown format:
 
 ## Files
 
+### Your working folders (use these)
+- `resumes/` - **your resume library** — fill in `_TEMPLATE.md` with real experience
+- `job-descriptions/` - postings you're targeting (one file per role)
+- `tailored-resumes/` - generated tailored resumes land here
+- `scripts/keyword_match.py` - runnable job-vs-resume keyword coverage check
+- `GETTING_STARTED.md` - step-by-step setup and first-tailoring guide
+
 ### Core Implementation
-- `SKILL.md` - Main skill implementation with single-job and multi-job workflows
+- `skills/resume-tailoring/SKILL.md` - Main skill implementation (single + multi-job)
 - `multi-job-workflow.md` - Complete multi-job batch processing workflow
 - `research-prompts.md` - Company/role research templates
 - `matching-strategies.md` - Content scoring algorithms
